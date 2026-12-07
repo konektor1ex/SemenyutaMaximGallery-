@@ -1,0 +1,1108 @@
+@font-face {
+  font-family: "Kontrabanda";
+  src: url("../assets/fonts/Kontrabanda-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Design-pixel scaling (1u) is based on cqw, so it measures the real content
+     width and stays correct when a classic scrollbar takes 15px off the page. */
+  container-type: inline-size;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+/* ---------- stage ----------
+   The mockup is a 1280x720 artboard. Everything inside .stage is positioned
+   in design pixels: 1u = 1px on that artboard, and the whole composition
+   scales with the viewport width, so it fills the screen like the mockup. */
+
+.hero {
+  min-height: 100svh;
+  min-height: calc(var(--vh, 1vh) * 100);
+  background: var(--color-bg);
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  min-height: max(calc(var(--vh, 1vh) * 100), calc(676 * var(--u)));
+  --u: 0.078125cqw; /* 1px of the 1280-wide artboard */
+}
+
+.btn,
+.watch {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  transition:
+    filter var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+.btn:hover,
+.watch:hover {
+  filter: brightness(1.18);
+}
+
+.btn:active,
+.watch:active {
+  transform: translateY(1px);
+}
+
+.btn--cv {
+  left: calc(614 * var(--u));
+  top: calc(406.5 * var(--u));
+  width: calc(49.5 * var(--u));
+  height: calc(28.5 * var(--u));
+  font-size: calc(15 * var(--u));
+  background-image: url("../assets/img/frames/btn-cv.png");
+}
+
+.btn span {
+  display: block;
+  transform: translateY(calc(var(--nudge, 0) * var(--u)));
+}
+
+.brand {
+  position: absolute;
+  left: 50%;
+  top: calc(62.4 * var(--u));
+  margin: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.brand__name {
+  position: relative;
+  top: calc(1 * var(--u));
+  display: block;
+  font-size: calc(56.8 * var(--u));
+  line-height: 1;
+}
+
+.brand__sub {
+  display: block;
+  margin-top: calc(11.3 * var(--u));
+  font-size: calc(22.3 * var(--u));
+  line-height: 1;
+}
+
+.portrait {
+  position: absolute;
+  left: calc(600.5 * var(--u));
+  top: calc(170 * var(--u));
+  width: calc(76 * var(--u));
+  height: calc(73.5 * var(--u));
+  margin: 0;
+}
+
+.portrait__img {
+  position: absolute;
+  left: calc(7.5 * var(--u));
+  top: calc(5 * var(--u));
+  width: calc(64 * var(--u));
+  height: calc(64 * var(--u));
+  object-fit: cover;
+}
+
+.portrait__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.watch {
+  left: calc(536.5 * var(--u));
+  top: calc(331 * var(--u));
+  width: calc(200.5 * var(--u));
+  height: calc(61 * var(--u));
+  font-size: calc(21 * var(--u));
+  -webkit-text-stroke: calc(0.4 * var(--u)) currentColor;
+  background-image: url("../assets/img/frames/btn-watch.gif");
+}
+
+/* Social icons: placed exactly on the PSD layer boxes. The group in the mockup
+   is drawn at ~32% opacity, so the links are quiet until hovered/focused. */
+.socials {
+  position: absolute;
+  left: calc(587.5 * var(--u));
+  top: calc(648 * var(--u));
+  width: calc(105.5 * var(--u));
+  height: calc(27.5 * var(--u));
+}
+
+.social {
+  position: absolute;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  opacity: 0.32;
+  transition: opacity var(--duration) var(--ease);
+}
+
+.social::after {
+  content: "";
+  position: absolute;
+  inset: calc(-6 * var(--u));
+}
+
+.social:hover,
+.social:focus-visible {
+  opacity: 0.85;
+}
+
+.social--vk {
+  left: 0;
+  top: calc(2 * var(--u));
+  width: calc(24 * var(--u));
+  height: calc(25.5 * var(--u));
+  background-image: url("../assets/img/frames/social-vk.png");
+}
+
+.social--tg {
+  left: calc(37 * var(--u));
+  top: calc(0.5 * var(--u));
+  width: calc(26.5 * var(--u));
+  height: calc(27 * var(--u));
+  background-image: url("../assets/img/frames/social-tg.png");
+}
+
+.social--ig {
+  left: calc(78.5 * var(--u));
+  top: 0;
+  width: calc(27 * var(--u));
+  height: calc(26.5 * var(--u));
+  background-image: url("../assets/img/frames/social-ig.png");
+}
+
+/* ---------- narrow screens ----------
+   The 16:9 composition would shrink text to nothing, so the same blocks are
+   re-laid out vertically at readable sizes. */
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 24px var(--page-gutter) 32px;
+    overflow: visible;
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: auto;
+    min-height: calc(100svh - 56px);
+    min-height: calc(var(--vh, 1vh) * 100 - 56px);
+    padding-bottom: 8px;
+  }
+
+  .btn--cv {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 78px;
+    height: 45px;
+    margin-top: 20px;
+    font-size: 18px;
+  }
+
+  .brand {
+    position: static;
+    margin: 0;
+    transform: none;
+    white-space: normal;
+  }
+
+  .brand__name {
+    font-size: clamp(34px, 10.2vw, 44px);
+  }
+
+  .brand__sub {
+    margin-top: 6px;
+    font-size: clamp(14px, 4vw, 17px);
+  }
+
+  .portrait {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 120px;
+    height: 117px;
+    margin-top: 32px;
+  }
+
+  .portrait__img {
+    left: 11px;
+    top: 6px;
+    width: 104px;
+    height: 104px;
+  }
+
+  .watch {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin: 40px 0 0;
+    width: 220px;
+    height: 66px;
+    font-size: 20px;
+  }
+
+  .socials {
+    position: static;
+    display: flex;
+    gap: 18px;
+    width: auto;
+    height: auto;
+    margin-top: 44px;
+  }
+
+  .social {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 34px;
+    height: 34px;
+    opacity: 0.55;
+  }
+
+  .social::after {
+    inset: -6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn,
+  .watch,
+  .social {
+    transition: none;
+  }
+
+  /* keep the hand-drawn frame but freeze it on its first stroke */
+  .watch {
+    background-image: url("../assets/img/frames/btn-watch.png");
+  }
+}
+
+/* ---------- CV screen ----------
+   Same artboard maths as the hero: positions in 1280-design pixels. Unlike the
+   hero the sheet is a document, so the scale is capped by the viewport height
+   as well: on wide-but-short windows the whole composition shrinks until the
+   "НАЗАД" button keeps a margin and no page scrollbar appears. The 1280-wide
+   column is then centred horizontally. */
+
+.cv {
+  --u: 0.078125cqw;
+  --u: min(0.078125cqw, calc(100svh / 720));
+  position: relative;
+  width: min(100%, calc(1280 * var(--u)));
+  min-height: 100svh;
+  min-height: calc(var(--vh, 1vh) * 100);
+  margin-inline: auto;
+  padding: calc(125 * var(--u)) calc(199 * var(--u)) calc(43.5 * var(--u)) calc(327 * var(--u));
+}
+
+.cv-title {
+  position: absolute;
+  left: calc(198.5 * var(--u));
+  top: calc(96.5 * var(--u));
+  display: grid;
+  place-items: center;
+  width: calc(115 * var(--u));
+  height: calc(88.5 * var(--u));
+  margin: 0;
+  font-size: calc(42 * var(--u));
+  font-weight: 400;
+  line-height: 1;
+  background: url("../assets/img/frames/cv-title.png") center / 100% 100% no-repeat;
+}
+
+.cv-sheet {
+  min-height: calc(449.5 * var(--u));
+  padding: calc(48 * var(--u)) calc(32.5 * var(--u)) calc(29 * var(--u)) calc(59.5 * var(--u));
+  font-size: calc(14.8 * var(--u));
+  line-height: 1.2;
+  text-align: justify;
+  background: url("../assets/img/frames/cv-sheet.png") 0 0 / 100% 100% no-repeat;
+}
+
+.cv-sheet p {
+  margin: 0 0 calc(16.5 * var(--u));
+}
+
+/* The PSD mixes two sizes on the first line: the name is larger, the rest 18px. */
+.cv-lead {
+  font-size: calc(14.8 * var(--u));
+  line-height: 1.2;
+}
+
+.cv-lead-name {
+  font-size: calc(19.75 * var(--u));
+}
+
+.cv-sheet h2 {
+  margin: calc(19 * var(--u)) 0 calc(16.5 * var(--u));
+  font-size: calc(19.75 * var(--u));
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.cv-list {
+  margin: 0 0 calc(16.5 * var(--u));
+  padding: 0;
+  list-style: none;
+}
+
+.cv-list li {
+  margin: 0;
+}
+
+.cv-back {
+  display: grid;
+  place-items: center;
+  width: calc(78.5 * var(--u));
+  height: calc(36 * var(--u));
+  margin: calc(66 * var(--u)) 0 0 calc(-254 * var(--u));
+  font-size: calc(13 * var(--u));
+  line-height: 1;
+  background: url("../assets/img/frames/btn-back.png") center / 100% 100% no-repeat;
+  transition: filter var(--duration) var(--ease);
+}
+
+.cv-back:hover {
+  filter: brightness(1.18);
+}
+
+@media (max-width: 900px) {
+  .cv {
+    width: 100%;
+    min-height: 100svh;
+    min-height: calc(var(--vh, 1vh) * 100);
+    margin-inline: 0;
+    padding: 20px var(--page-gutter) 40px;
+  }
+
+  .cv-title {
+    position: static;
+    width: 92px;
+    height: 71px;
+    margin-bottom: 24px;
+    font-size: 35px;
+  }
+
+  .cv-sheet {
+    position: relative;
+    min-height: 0;
+    padding: 30px 22px 34px;
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: left;
+    /* The PSD frame is a wide drawing: stretched over a tall phone column its
+       top line smears into a blob. Draw a hand-drawn double border instead,
+       so it keeps the ink weight at any height. */
+    background: none;
+  }
+
+  .cv-sheet::before,
+  .cv-sheet::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--color-ink);
+    border-radius: 7px 5px 9px 6px;
+    pointer-events: none;
+  }
+
+  .cv-sheet::before {
+    transform: rotate(-0.12deg);
+    opacity: 0.85;
+  }
+
+  .cv-sheet::after {
+    inset: -1px 1px 1px -1px;
+    border-width: 1px;
+    border-radius: 5px 9px 4px 8px;
+    transform: rotate(0.14deg);
+    opacity: 0.55;
+  }
+
+  .cv-sheet p {
+    margin: 0 0 16px;
+  }
+
+  .cv-lead {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  .cv-lead-name {
+    font-size: 21px;
+  }
+
+  .cv-sheet h2 {
+    margin: 24px 0 12px;
+    font-size: 20px;
+  }
+
+  .cv-list {
+    margin-bottom: 16px;
+  }
+
+  .cv-list li {
+    margin-bottom: 6px;
+  }
+
+  .cv-back {
+    width: 100px;
+    height: 45px;
+    margin: 24px 0 0;
+    font-size: 17px;
+  }
+}
+
+/* ---------- gallery screen ----------
+   Header coordinates come from "посмотреть ЖИВ.psd" (2x), divided by 2.
+   The grid itself is laid out by js/gallery.js: equal-width columns, works at
+   their natural aspect ratio, columns filled shortest-first. That keeps every
+   painting uncropped and absorbs any mix of new works without gaps. */
+
+.gallery {
+  --u: 0.078125cqw;
+  position: relative;
+  display: flow-root;
+  min-height: 100svh;
+  padding: 0 calc(42 * var(--u)) calc(48 * var(--u));
+}
+
+.gallery__title {
+  position: absolute;
+  left: calc(31.5 * var(--u));
+  top: calc(38.3 * var(--u));
+  margin: 0;
+  font-size: calc(46.15 * var(--u));
+  font-weight: 400;
+  line-height: 1;
+}
+
+.gallery__title a {
+  display: inline-block;
+}
+
+.gallery__title a:hover {
+  filter: brightness(1.15);
+}
+
+.gallery__rule {
+  position: absolute;
+  left: calc(23.5 * var(--u));
+  top: calc(80.5 * var(--u));
+  width: calc(301.5 * var(--u));
+  height: auto;
+  pointer-events: none;
+}
+
+.gallery__photo {
+  position: absolute;
+  left: calc(1094.5 * var(--u));
+  top: calc(43.5 * var(--u));
+  width: calc(147.5 * var(--u));
+  height: calc(37 * var(--u));
+  background: url("../assets/img/frames/btn-photo.png") center / 100% 100% no-repeat;
+  transition: filter var(--duration) var(--ease);
+}
+
+.gallery__photo:hover {
+  filter: brightness(1.18);
+}
+
+.gallery__photo span {
+  position: absolute;
+  right: calc(13.5 * var(--u));
+  top: 50%;
+  transform: translateY(calc(-50% + 1.25 * var(--u)));
+  font-size: calc(20.9 * var(--u));
+  line-height: 1;
+}
+
+.gallery__home {
+  position: absolute;
+  left: calc(596 * var(--u));
+  top: calc(42 * var(--u));
+  width: calc(91.5 * var(--u));
+  height: calc(23.5 * var(--u));
+  background: url("../assets/img/frames/btn-home.png") center / 100% 100% no-repeat;
+  transition: filter var(--duration) var(--ease);
+}
+
+.gallery__home:hover {
+  filter: brightness(1.18);
+}
+
+.gallery__home span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: calc(10 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.gallery__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: calc(8 * var(--u));
+  margin-top: calc(186.5 * var(--u));
+  column-gap: calc(8 * var(--u));
+}
+
+/* JS switches the grid to exact masonry; the plain grid above is the no-JS
+   fallback. */
+.gallery__grid.is-masonry {
+  display: block;
+}
+
+.work {
+  margin: 0;
+}
+
+.is-masonry .work {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.work__link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1306;
+  cursor: zoom-in;
+}
+
+.work__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter var(--duration) var(--ease);
+}
+
+.work__link:hover .work__img {
+  filter: brightness(1.05);
+}
+
+.work__caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 30px 14px 11px;
+  font-family: var(--font-ui);
+  font-size: clamp(12px, 1.05vw, 16px);
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  color: #f2ead8;
+  background: linear-gradient(to top, rgb(8 12 3 / 0.9), rgb(8 12 3 / 0.62) 55%, transparent);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 220ms var(--ease),
+    transform 220ms var(--ease);
+  pointer-events: none;
+}
+
+.work__link:hover .work__caption,
+.work__link:focus-visible .work__caption {
+  opacity: 1;
+  transform: none;
+}
+
+/* touch screens have no hover: keep the labels visible */
+@media (hover: none) {
+  .work__caption {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- lightbox ---------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 2vw, 40px);
+  background: rgb(8 12 3 / 0.97);
+  opacity: 0;
+  transition: opacity 200ms var(--ease);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+}
+
+.lightbox__figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 340px);
+  align-items: center;
+  gap: clamp(20px, 3vw, 56px);
+  width: min(1600px, 100%);
+  height: min(86svh, 100%);
+  height: min(calc(var(--vh, 1vh) * 86), 100%);
+  margin: 0;
+}
+
+.lightbox__stage {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 0;
+}
+
+.lightbox__img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 86svh;
+  max-height: calc(var(--vh, 1vh) * 86);
+  object-fit: contain;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.55);
+}
+
+.lightbox__caption {
+  max-height: 100%;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.lightbox__title {
+  margin: 0 0 16px;
+  font-size: clamp(24px, 2.1vw, 34px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.lightbox__desc {
+  min-height: 6.5em;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.6;
+  color: rgb(232 224 200 / 0.78);
+}
+
+.lightbox__desc:empty::before {
+  content: "Описание скоро появится.";
+  color: rgb(232 224 200 / 0.35);
+}
+
+.lightbox__close,
+.lightbox__nav {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(140 124 93 / 0.12);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--duration) var(--ease);
+}
+
+.lightbox__close:hover,
+.lightbox__nav:hover {
+  background: rgb(140 124 93 / 0.26);
+}
+
+.lightbox__close {
+  position: absolute;
+  top: clamp(12px, 2vw, 28px);
+  right: clamp(12px, 2vw, 28px);
+}
+
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  font-size: 28px;
+}
+
+.lightbox__nav--prev {
+  left: clamp(8px, 1.2vw, 20px);
+}
+
+.lightbox__nav--next {
+  right: clamp(8px, 1.2vw, 20px);
+}
+
+.lightbox__nav[disabled] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.lightbox__count {
+  margin: 0 0 10px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: rgb(232 224 200 / 0.45);
+}
+
+html.is-locked {
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .gallery {
+    padding: 20px var(--page-gutter) 56px;
+  }
+
+  .gallery__head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 12px;
+  }
+
+  .gallery__title {
+    position: static;
+    grid-column: 1 / -1;
+    font-size: clamp(34px, 9vw, 46px);
+  }
+
+  .gallery__rule {
+    position: static;
+    grid-column: 1 / -1;
+    display: block;
+    width: min(220px, 62%);
+    margin: 0;
+  }
+
+  .gallery__home {
+    position: static;
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+    width: 91.5px;
+    height: 23.5px;
+  }
+
+  .gallery__home span {
+    font-size: 10px;
+  }
+
+  .gallery__photo {
+    position: static;
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+    left: auto;
+    right: auto;
+    top: auto;
+    width: 108px;
+    height: 27px;
+  }
+
+  .gallery__photo span {
+    right: 9px;
+    transform: translateY(-50%);
+    font-size: 15px;
+  }
+
+  .gallery__grid {
+    margin-top: 22px;
+    column-gap: 10px;
+  }
+
+  .work__caption {
+    padding: 24px 10px 8px;
+    font-size: 12px;
+  }
+
+  .lightbox {
+    padding: 14px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .lightbox__figure {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    height: auto;
+    padding: 52px 0 66px;
+  }
+
+  .lightbox__stage {
+    width: 100%;
+    height: auto;
+  }
+
+  .lightbox__img {
+    max-height: 58svh;
+    max-height: calc(var(--vh, 1vh) * 58);
+  }
+
+  .lightbox__caption {
+    width: 100%;
+    max-height: none;
+  }
+
+  .lightbox__nav {
+    top: auto;
+    bottom: 12px;
+    width: 44px;
+    height: 44px;
+    transform: none;
+    font-size: 22px;
+  }
+
+  .lightbox__nav--prev {
+    left: calc(50% - 52px);
+  }
+
+  .lightbox__nav--next {
+    right: calc(50% - 52px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__photo,
+  .gallery__home,
+  .work__img,
+  .work__caption,
+  .lightbox {
+    transition: none;
+  }
+}
+
+/* ---------- photos screen (same structure, monochrome interface) ----------
+   Mirrors the gallery: the title is «ФОТО» (shorter underline), the chip is
+   «ЖИВОПИСЬ» and points back to gallery.html. The interface (text, lines,
+   chip, captions, lightbox) is desaturated to gray; the photographs stay in
+   full colour and read as the only accents. */
+
+.gallery--photos .gallery__rule {
+  width: calc(190 * var(--u));
+}
+
+.gallery--photos .gallery__photo {
+  background-image: url("../assets/img/frames/btn-painting.png");
+}
+
+@media (min-width: 901px) {
+  .gallery--photos .gallery__photo {
+    left: calc(1043 * var(--u));
+    width: calc(199 * var(--u));
+  }
+}
+
+@media (max-width: 900px) {
+  .gallery--photos .gallery__rule {
+    width: clamp(134px, 34vw, 180px);
+  }
+
+  .gallery--photos .gallery__photo {
+    width: 122px;
+  }
+}
+
+/* Monochrome interface: gray equivalents of the site palette (same lightness,
+   colour removed). The header images (underline, chip) are already grayscale. */
+
+.photos {
+  --color-bg: #0c0c0c;
+  --color-ink: #7d7d7d;
+  --color-ink-soft: rgb(125 125 125 / 0.7);
+  --color-focus: rgb(125 125 125 / 0.9);
+}
+
+.photos .work__link {
+  background: #101010;
+}
+
+.photos .work__caption {
+  color: #eaeaea;
+  background: linear-gradient(to top, rgb(10 10 10 / 0.9), rgb(10 10 10 / 0.62) 55%, transparent);
+}
+
+.photos .lightbox {
+  background: rgb(10 10 10 / 0.97);
+}
+
+.photos .lightbox__desc {
+  color: rgb(224 224 224 / 0.78);
+}
+
+.photos .lightbox__desc:empty::before {
+  color: rgb(224 224 224 / 0.35);
+}
+
+.photos .lightbox__count {
+  color: rgb(224 224 224 / 0.45);
+}
+
+.photos .lightbox__close,
+.photos .lightbox__nav {
+  background: rgb(125 125 125 / 0.12);
+}
+
+.photos .lightbox__close:hover,
+.photos .lightbox__nav:hover {
+  background: rgb(125 125 125 / 0.26);
+}
+
+.photos .gallery__home {
+  background-image: url("../assets/img/frames/btn-home-gray.png");
+}
+
+/* ---------- visit counter (bottom-right, unobtrusive) ---------- */
+
+.counter {
+  position: fixed;
+  right: 14px;
+  bottom: 12px;
+  z-index: 50;
+  padding: 3px 9px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  color: rgb(232 224 200 / 0.4);
+  border: 1px solid rgb(232 224 200 / 0.16);
+  border-radius: 999px;
+  transition: color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.counter:hover {
+  color: rgb(232 224 200 / 0.8);
+  border-color: rgb(232 224 200 / 0.4);
+}
+
+.photos .counter {
+  color: rgb(224 224 224 / 0.4);
+  border-color: rgb(224 224 224 / 0.16);
+}
+
+.photos .counter:hover {
+  color: rgb(224 224 224 / 0.8);
+  border-color: rgb(224 224 224 / 0.4);
+}
+
+/* ---------- placeholder pages for the future sections ---------- */
+
+.stub {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  min-height: calc(var(--vh, 1vh) * 100);
+  padding: 48px var(--page-gutter);
+  text-align: center;
+}
+
+.stub__inner {
+  max-width: 34rem;
+}
+
+.stub__title {
+  margin: 0;
+  font-size: clamp(38px, 7vw, 68px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.stub__text {
+  margin: 20px 0 0;
+  font-family: var(--font-ui);
+  font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: rgb(232 224 200 / 0.72);
+}
+
+.stub__back {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 10px 4px;
+  font-size: 18px;
+  border-bottom: 1px solid var(--color-ink-soft);
+  transition: filter var(--duration) var(--ease);
+}
+
+.stub__back:hover {
+  filter: brightness(1.25);
+}

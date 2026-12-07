@@ -1,0 +1,21 @@
+:root {
+  /* palette — sampled from the mockup */
+  --color-bg: #0a0f04;
+  --color-ink: #8c7c5d;
+  --color-ink-soft: rgb(140 124 93 / 0.7);
+  --color-focus: rgb(140 124 93 / 0.9);
+
+  /* type */
+  --font-display: "Kontrabanda", "Segoe Script", "Bradley Hand", cursive;
+  /* small UI text (captions, descriptions): the display face is unreadable at
+     12-16px, so captions use a neutral sans */
+  --font-ui: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+
+  /* layout */
+  --stage-max: 1280px;
+  --page-gutter: 20px;
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duration: 180ms;
+}
