@@ -852,7 +852,9 @@ html.is-locked {
   }
 
   .gallery__home {
-    position: static;
+    position: relative;
+    left: auto;
+    top: auto;
     grid-column: 1;
     grid-row: 3;
     justify-self: start;
@@ -865,7 +867,7 @@ html.is-locked {
   }
 
   .gallery__photo {
-    position: static;
+    position: relative;
     grid-column: 2;
     grid-row: 3;
     justify-self: end;
